@@ -1,0 +1,7 @@
+'use strict';
+const input=document.getElementById('search'), results=document.getElementById('results');
+const sections=[...document.querySelectorAll('main section')];
+input.addEventListener('input',()=>{const query=input.value.trim().toLowerCase();results.replaceChildren();results.hidden=!query;if(!query)return;const terms=query.split(/\s+/);const hits=sections.filter(s=>terms.every(t=>s.textContent.toLowerCase().includes(t)));const heading=document.createElement('strong');heading.textContent=hits.length?`${hits.length} matching sections`:'No matching sections';results.append(heading);for(const s of hits){const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h1,h2').textContent;a.addEventListener('click',()=>{input.value='';results.hidden=true});results.append(a);}});
+input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';results.hidden=true;}if(e.key==='Enter'){results.scrollIntoView({block:'nearest'});}});
+document.getElementById('copycite').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('cite').innerText);e.target.textContent='Copied';}catch{e.target.textContent='Select citation text to copy';}});
+if('IntersectionObserver' in window){const nav=[...document.querySelectorAll('nav a')];const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){nav.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}},{rootMargin:'-15% 0px -65% 0px'});sections.forEach(s=>observer.observe(s));}

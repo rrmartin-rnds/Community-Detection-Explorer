@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research tool, please cite it using the following metadata."
+title: "Social Network Community Detection Explorer"
+type: software
+authors:
+  - family-names: Martin
+    given-names: Robyn
+    affiliation: "University of Arkansas at Little Rock"
+url: "https://social-network-community-detection-explorer.streamlit.app"
+repository: "https://github.com/rrmartin-rnds/Community-Detection-Explorer"
+abstract: "Interactive diagnostic visualization and comparative evaluation of community detection algorithms against reference memberships."
+keywords:
+  - community detection
+  - overlapping communities
+  - network visualization
+  - membership evaluation
